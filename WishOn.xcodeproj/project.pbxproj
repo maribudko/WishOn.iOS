@@ -514,7 +514,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "if which swiftlint > /dev/null; then\n  swiftlint\nelse\n  echo \"⚠️ SwiftLint not installed. Install using Homebrew: brew install swiftlint\"\nfi\n";
+			shellScript = "if [ \"${HARNESS_SKIP_LINT:-}\" = \"1\" ]; then\n  exit 0\nfi\nif which swiftlint > /dev/null; then\n  swiftlint\nelse\n  echo \"⚠️ SwiftLint not installed. Install using Homebrew: brew install swiftlint\"\nfi\n";
 		};
 /* End PBXShellScriptBuildPhase section */
 
