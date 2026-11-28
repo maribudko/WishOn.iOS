@@ -69,3 +69,6 @@ fastlane/test_output
 
 # Harness outputs (DerivedData, logs, result bundles, screenshots)
 .harness/
+
+# Local SPM modules resolve through the app project; its Package.resolved (in project.xcworkspace) is the one to commit
+WishOn/Modules/**/Package.resolved
