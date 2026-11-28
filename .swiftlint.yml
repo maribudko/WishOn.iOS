@@ -23,6 +23,7 @@ excluded: # Paths to exclude from linting (e.g. dependencies, build folders)
   - "**/.build"
   - "**/Package.resolved"
   - "**/DerivedData"
+  - "**/Generated" # SwiftGen output (scripts/gen.sh)
 
 line_length: # Customize line length rule
   warning: 120

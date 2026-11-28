@@ -6,6 +6,7 @@
 #   scripts/lint.sh --all            # whole project
 #   scripts/lint.sh path/to/File.swift ...
 #   add --strict to fail on warnings too
+#   A change to .swiftlint.yml switches the changed-files mode to --all.
 source "$(dirname "$0")/lib/common.sh"
 command -v swiftlint >/dev/null || die "swiftlint missing: scripts/bootstrap.sh"
 
@@ -14,13 +15,16 @@ while [ $# -gt 0 ]; do
   case "$1" in
     --strict) strict=(--strict) ;;
     --all) mode="all" ;;
-    --base) base="$2"; shift ;;
+    --base) [ $# -ge 2 ] || die "--base needs a value"; base="$2"; shift ;;
     *) mode="files"; files+=("$1") ;;
   esac
   shift
 done
 
 cd "$ROOT"
+if [ "$mode" = "changed" ] && changed_files "$base" | grep -qx '.swiftlint.yml'; then
+  log ".swiftlint.yml changed: linting the whole project"; mode="all"
+fi
 if [ "$mode" = "changed" ]; then
   while IFS= read -r f; do
     case "$f" in WishOn/*.swift) [ -f "$f" ] && files+=("$f") ;; esac

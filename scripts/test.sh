@@ -14,7 +14,8 @@ label="test"
 if [ "$1" = "all" ]; then
   label="test-all"
 elif [ "$1" = "--only" ]; then
-  shift; for id in "$@"; do only+=("-only-testing:$id"); done
+  shift; [ $# -gt 0 ] || die "--only needs at least one Target[/Suite[/test]] identifier"
+  for id in "$@"; do only+=("-only-testing:$id"); done
   label="test-only"
 else
   for m in "$@"; do
@@ -29,10 +30,11 @@ else
   label="test-$(echo "$@" | tr ' ' '+')"
 fi
 
+dest="$(destination)" || exit 1
 status=0
 # shellcheck disable=SC2046
 run_xcodebuild "$label" test \
-  -project "$PROJECT" -scheme PackageTests -destination "$(destination)" \
+  -project "$PROJECT" -scheme PackageTests -destination "$dest" \
   $(common_xcodebuild_flags) CODE_SIGNING_ALLOWED=NO \
   ${only[@]+"${only[@]}"} || status=$?
 print_test_summary "$RESULTS_DIR/$label.xcresult"

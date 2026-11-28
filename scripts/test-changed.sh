@@ -11,7 +11,7 @@ source "$(dirname "$0")/lib/common.sh"
 base="HEAD"; dry=0
 while [ $# -gt 0 ]; do
   case "$1" in
-    --base) base="$2"; shift ;;
+    --base) [ $# -ge 2 ] || die "--base needs a value"; base="$2"; shift ;;
     --dry-run) dry=1 ;;
     *) die "unknown arg: $1" ;;
   esac
@@ -21,7 +21,7 @@ done
 modules=""; build_app=0; build_host=0
 while IFS= read -r f; do
   case "$f" in
-    *.md|*.txt|.gitignore|scripts/*|.claude/*|*/xcuserdata/*|*/Package.resolved) continue ;;
+    *.md|*.txt|.gitignore|.swiftlint.yml|scripts/*|.claude/*|*/xcuserdata/*|WishOn/Modules/*/Package.resolved) continue ;;
     WishOn/Modules/*) m="$(module_of_file "$f")"; [ -n "$m" ] && modules="$modules $m" ;;
     PreviewHost/*|PreviewHostUITests/*) build_host=1 ;;
     WishOn/*|WishOn.xcodeproj/*|*.yml) build_app=1 ;;

@@ -10,6 +10,7 @@ source "$(dirname "$0")/lib/common.sh"
 targets=("${@:-WishOn}")
 [ "${targets[0]}" = "all" ] && targets=(WishOn PreviewHost)
 
+dest="$(destination)" || exit 1
 status=0
 for t in "${targets[@]}"; do
   case "$t" in
@@ -18,7 +19,7 @@ for t in "${targets[@]}"; do
   esac
   # shellcheck disable=SC2046
   run_xcodebuild "build-$t" build \
-    -project "$PROJECT" -scheme "$scheme" -destination "$(destination)" \
+    -project "$PROJECT" -scheme "$scheme" -destination "$dest" \
     $(common_xcodebuild_flags) CODE_SIGNING_ALLOWED=NO || status=$?
 done
 exit $status

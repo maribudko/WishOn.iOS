@@ -13,10 +13,11 @@ if [ $# -gt 0 ]; then
   label="ui-test-$(echo "$@" | tr ' /' '+.')"
 fi
 
+dest="$(destination)" || exit 1
 status=0
 # shellcheck disable=SC2046
 run_xcodebuild "$label" test \
-  -project "$PROJECT" -scheme PreviewHost -destination "$(destination)" \
+  -project "$PROJECT" -scheme PreviewHost -destination "$dest" \
   $(common_xcodebuild_flags) CODE_SIGNING_ALLOWED=NO \
   ${only[@]+"${only[@]}"} || status=$?
 print_test_summary "$RESULTS_DIR/$label.xcresult"

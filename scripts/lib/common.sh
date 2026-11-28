@@ -94,7 +94,11 @@ require_sim() {
   echo "$udid"
 }
 
-destination() { echo "platform=iOS Simulator,id=$(require_sim)"; }
+# Use as: dest="$(destination)" || exit 1
+destination() {
+  local udid; udid="$(require_sim)" || exit 1
+  echo "platform=iOS Simulator,id=$udid"
+}
 
 # ---------- xcodebuild ----------
 
@@ -110,7 +114,11 @@ run_xcodebuild() {
     local xcb_flags=(--quieter)
     [ -t 1 ] || xcb_flags+=(--disable-colored-output)
     [ "${HARNESS_VERBOSE:-0}" = "1" ] && xcb_flags=(--quiet)
-    xcodebuild "$@" -resultBundlePath "$bundle" 2>&1 | tee "$logf" | xcbeautify "${xcb_flags[@]}" | grep -vE '^(-+ xcbeautify -+|Version: .*|-+)$' || status=$?
+    set +e
+    xcodebuild "$@" -resultBundlePath "$bundle" 2>&1 | tee "$logf" | xcbeautify "${xcb_flags[@]}" \
+      | { grep -vE '^(-+ xcbeautify -+|Version: .*|-+)$' || true; }
+    status=${PIPESTATUS[0]}
+    set -e
   else
     xcodebuild "$@" -resultBundlePath "$bundle" >"$logf" 2>&1 || status=$?
   fi
@@ -128,7 +136,7 @@ common_xcodebuild_flags() {
   echo -derivedDataPath "$DERIVED_DATA" -clonedSourcePackagesDirPath "$SOURCE_PACKAGES" -skipPackagePluginValidation -skipMacroValidation HARNESS_SKIP_LINT=1
 }
 
-# print_test_summary <xcresult> — one-line totals plus each failure (test, message, file:line).
+# print_test_summary <xcresult> — one-line totals plus each failure (target, test, message).
 print_test_summary() {
   local bundle="$1"
   [ -d "$bundle" ] || return 0
