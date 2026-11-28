@@ -51,6 +51,25 @@ UI-test host: `PreviewHost`.
 
 `WishOn/GoogleService-Info.plist` is already in the repository (normal for Firebase iOS clients). It is client config for the Firebase project `wishonapp`, not a server secret. Safe use still requires correct **Firestore Security Rules** and Auth in the Firebase Console. Do not commit service accounts, CI tokens, or other credentials.
 
+## Command line (harness)
+
+Build and test without opening Xcode. Same commands for people, agents and CI. Outputs (DerivedData, logs, `.xcresult`) go to `.harness/` (git-ignored).
+
+| Command | What it does |
+|---|---|
+| `scripts/bootstrap.sh` | Checks Xcode, installs swiftlint/swiftgen/xcbeautify, creates the `WishOn-iPhone` simulator, resolves packages |
+| `scripts/check.sh` | **Definition of Done**: lint changed files + `test-changed.sh` |
+| `scripts/test-changed.sh [--base origin/main] [--dry-run]` | Tests changed modules and their dependents; builds WishOn/PreviewHost if affected |
+| `scripts/test.sh all \| <Module>... \| --only <Target/Suite/test>` | SPM module unit tests (shared `PackageTests` scheme) |
+| `scripts/ui-test.sh [TestClass[/test]]` | PreviewHost UI tests |
+| `scripts/build.sh [WishOn \| PreviewHost \| <Module> \| all]` | Compile check |
+| `scripts/lint.sh [--all] [--strict] [files...]` | SwiftLint (fails on errors) |
+| `scripts/gen.sh` | SwiftGen for `WOResources` |
+| `scripts/gen-schemes.sh` | Regenerates `PackageTests` / `PreviewHost` shared schemes (run after adding a module or test target) |
+
+`HARNESS_VERBOSE=1` shows full xcbeautify output; `WISHON_SIM_NAME` overrides the simulator.
+The in-build SwiftLint phase is skipped when `HARNESS_SKIP_LINT=1` (the scripts set it and lint via `scripts/lint.sh`).
+
 ## What works / what does not
 
 **Present in code:** Google Login, root wishlists screen (Firestore), New Wishlist / Add Wish forms, To Give UI, design system, unit tests in SPM packages, PreviewHost UI tests.
