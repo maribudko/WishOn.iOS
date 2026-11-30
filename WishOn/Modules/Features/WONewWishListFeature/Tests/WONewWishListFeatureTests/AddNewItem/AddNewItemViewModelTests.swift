@@ -10,7 +10,7 @@ import Testing
 import UIKit
 import WOCore
 import WOResources
-@testable import WOAddNewItemFeature
+@testable import WONewWishListFeature
 
 @Test func addButtonInitiallyDisabled() {
     let viewModel = makeViewModel()

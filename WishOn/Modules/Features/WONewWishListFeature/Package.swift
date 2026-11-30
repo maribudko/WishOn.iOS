@@ -16,7 +16,7 @@ let package = Package(
     ],
     dependencies: [
         .package(url: "https://github.com/Swinject/Swinject.git", from: "2.9.1"),
-        .package(path: "../WOAddNewItemFeature"),
+        .package(url: "https://github.com/scinfu/SwiftSoup.git", from: "2.7.0"),
         .package(path: "../../Core/WOCore"),
         .package(path: "../../Core/WODesign"),
         .package(path: "../../Core/WOResources"),
@@ -32,7 +32,7 @@ let package = Package(
                 .product(name: "WODesign", package: "WODesign"),
                 .product(name: "WOResources", package: "WOResources"),
                 .product(name: "DependencyInjection", package: "DependencyInjection"),
-                .product(name: "WOAddNewItemFeature", package: "WOAddNewItemFeature"),
+                .product(name: "SwiftSoup", package: "SwiftSoup"),
                 .product(name: "WOCore", package: "WOCore"),
             ]
         ),

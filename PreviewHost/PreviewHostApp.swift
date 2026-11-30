@@ -10,7 +10,6 @@ import DependencyInjection
 import WOLoginFeature
 import WOWishListsRootFeature
 import WOCore
-import WOAddNewItemFeature
 import WONewWishListFeature
 import FirebaseCore
 
@@ -21,7 +20,6 @@ struct PreviewHostApp: App {
         AppAssembler.shared.addAssemblies(assemblies: [
             LoginAssembly(),
             WishListsAssembly(),
-            AddNewItemAssembly(),
             NewWishListAssembly(),
             IconAssembly(),
         ])

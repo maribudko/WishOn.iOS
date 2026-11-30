@@ -12,7 +12,6 @@ import WOResources
 import WODesign
 import DependencyInjection
 import WOCore
-import WOAddNewItemFeature
 
 public struct NewWishListState {
     let name: TextFieldViewState

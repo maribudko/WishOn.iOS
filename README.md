@@ -33,7 +33,6 @@ WishOn (app) / PreviewHost
     ├── WOLoginFeature
     ├── WOWishListsRootFeature
     ├── WONewWishListFeature
-    ├── WOAddNewItemFeature
     └── WOToGiveFeature
 ```
 

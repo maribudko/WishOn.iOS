@@ -9,7 +9,6 @@ import SwiftUI
 import WOLoginFeature
 import WOWishListsRootFeature
 import WONewWishListFeature
-import WOAddNewItemFeature
 import WOToGiveFeature
 import WOResources
 import WOCore

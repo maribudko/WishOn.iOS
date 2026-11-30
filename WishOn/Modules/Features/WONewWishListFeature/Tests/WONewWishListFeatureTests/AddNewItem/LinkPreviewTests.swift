@@ -6,7 +6,7 @@
 import Foundation
 import Testing
 import WOResources
-@testable import WOAddNewItemFeature
+@testable import WONewWishListFeature
 
 @Test func parserReadsOpenGraphFields() {
     let html = """

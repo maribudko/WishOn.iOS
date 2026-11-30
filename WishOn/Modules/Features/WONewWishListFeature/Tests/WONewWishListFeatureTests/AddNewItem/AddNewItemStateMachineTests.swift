@@ -1,6 +1,6 @@
 import Testing
 import WOResources
-@testable import WOAddNewItemFeature
+@testable import WONewWishListFeature
 
 @Test func buttonInitialyDisabled() {
     let stateMachine = makeStateMachine()
