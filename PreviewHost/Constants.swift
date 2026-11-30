@@ -13,4 +13,6 @@ struct Constants {
     static let newWishListScreen = "NEW_WISHLIST_SCREEN"
     static let addNewItemScreen = "ADD_NEW_ITEM_SCREEN"
     static let toGiveScreen = "TO_GIVE_SCREEN"
+    /// With the root screen: start with no wishlists to show the empty state.
+    static let emptyWishLists = "EMPTY_WISHLISTS"
 }

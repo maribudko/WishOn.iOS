@@ -13,6 +13,8 @@ final class NewWishListViewTests: XCTestCase {
     
     override func setUpWithError() throws {
         continueAfterFailure = false
+        // Layout assumes portrait; the simulator may be left rotated.
+        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments.append(Constants.newWishListScreen)
         app.launch()
@@ -35,7 +37,7 @@ final class NewWishListViewTests: XCTestCase {
     }
     
     func testNewWishListImageExists() {
-        let image = app.images[AccessibilityIdentifiers.newWishListImage]
+        let image = app.buttons[AccessibilityIdentifiers.newWishListImage]
         XCTAssertTrue(image.exists)
     }
     
