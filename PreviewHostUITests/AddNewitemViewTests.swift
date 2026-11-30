@@ -14,6 +14,8 @@ final class AddNewitemViewTests: XCTestCase {
     
     override func setUpWithError() throws {
         continueAfterFailure = false
+        // Layout assumes portrait; the simulator may be left rotated.
+        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments.append(Constants.addNewItemScreen)
         app.launch()
@@ -28,7 +30,7 @@ final class AddNewitemViewTests: XCTestCase {
     }
   
     func testAddNewItemImageExists() {
-        let image = app.images[AccessibilityIdentifiers.addNewItemImage]
+        let image = app.buttons[AccessibilityIdentifiers.addNewItemImage]
         XCTAssertTrue(image.exists)
     }
     

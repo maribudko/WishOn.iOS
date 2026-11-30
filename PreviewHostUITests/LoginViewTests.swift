@@ -14,6 +14,8 @@ final class LoginViewTests: XCTestCase {
     
     override func setUpWithError() throws {
         continueAfterFailure = false
+        // Layout assumes portrait; the simulator may be left rotated.
+        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments.append(Constants.loginScreen)
         app.launch()

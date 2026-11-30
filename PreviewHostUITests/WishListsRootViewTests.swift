@@ -14,12 +14,18 @@ final class WishListsRootViewTests: XCTestCase {
     
     override func setUpWithError() throws {
         continueAfterFailure = false
+        // Layout assumes portrait; the simulator may be left rotated.
+        XCUIDevice.shared.orientation = .portrait
         app = XCUIApplication()
         app.launchArguments.append(Constants.wishListRootScreen)
         app.launch()
     }
     
     func testEmptyWishListVisible() throws {
+        app.terminate()
+        app.launchArguments.append(Constants.emptyWishLists)
+        app.launch()
+
         let emptyLabel = app.staticTexts[AccessibilityIdentifiers.emptyWishList]
         XCTAssertTrue(emptyLabel.waitForExistence(timeout: 2.0), "Empty list should be shown.")
     }
@@ -29,9 +35,9 @@ final class WishListsRootViewTests: XCTestCase {
         XCTAssertTrue(button.exists, "Calendar button should exist.")
     }
     
-    func testProfileButtonExists() throws {
-        let button = app.buttons[AccessibilityIdentifiers.showProfileButton]
-        XCTAssertTrue(button.exists, "Profile button should exist.")
+    func testMenuButtonExists() throws {
+        let button = app.buttons[AccessibilityIdentifiers.showMenuButton]
+        XCTAssertTrue(button.exists, "Menu button should exist.")
     }
     
     func testAddButtonExists() throws {
@@ -49,6 +55,7 @@ final class WishListsRootViewTests: XCTestCase {
         XCTAssertTrue(button.exists, "Add button should exist.")
         
         button.tap()
+        chooseWishlistType()
         
         let newWishListTextField = app.staticTexts[AccessibilityIdentifiers.newWishListLabel]
         let exists = newWishListTextField.waitForExistence(timeout: 2.0)
@@ -64,8 +71,8 @@ final class WishListsRootViewTests: XCTestCase {
         
         button.tap()
 
-        let toGiveLabel = app.staticTexts[AccessibilityIdentifiers.toGiveLabel]
-        let exists = toGiveLabel.waitForExistence(timeout: 2.0)
+        let toGiveContent = app.scrollViews[AccessibilityIdentifiers.toGiveLabel]
+        let exists = toGiveContent.waitForExistence(timeout: 2.0)
         
         XCTAssertTrue(exists, "Should navigate to ToGive screen.")
     }
@@ -75,14 +82,24 @@ final class WishListsRootViewTests: XCTestCase {
         XCTAssertTrue(button.exists, "Add button should exist.")
         
         button.tap()
+        chooseWishlistType()
         
         let newWishListTextField = app.staticTexts[AccessibilityIdentifiers.newWishListLabel]
         let exists = newWishListTextField.waitForExistence(timeout: 2.0)
         
         XCTAssertTrue(exists, "Should navigate to NewWishList screen.")
         
+        // Saving requires a name.
+        let nameField = app.textFields[AccessibilityIdentifiers.newWishListName]
+        XCTAssertTrue(nameField.waitForExistence(timeout: 2))
+        nameField.tap()
+        nameField.typeText("Party\n") // Return closes the keyboard
+        
         let saveButton = app.buttons[AccessibilityIdentifiers.newWishListSaveButton]
         XCTAssertTrue(saveButton.waitForExistence(timeout: 2))
+        // The push animation may still be running; tap only once the button is on screen.
+        let hittable = XCTNSPredicateExpectation(predicate: NSPredicate(format: "isHittable == true"), object: saveButton)
+        XCTAssertEqual(XCTWaiter().wait(for: [hittable], timeout: 5), .completed, "Save button should become tappable.")
         saveButton.tap()
         
         let rootViewLabel = app.staticTexts[AccessibilityIdentifiers.wishListsLabel]
@@ -95,6 +112,13 @@ final class WishListsRootViewTests: XCTestCase {
         }
     }
     
+    /// The "+" button opens a menu to pick what to create.
+    private func chooseWishlistType() {
+        let wishlistType = app.buttons[AccessibilityIdentifiers.addWishlistTypeButton]
+        XCTAssertTrue(wishlistType.waitForExistence(timeout: 2.0), "Create menu should offer a wishlist.")
+        wishlistType.tap()
+    }
+
     override func tearDownWithError() throws {
         app = nil
     }
