@@ -57,7 +57,8 @@ Build and test without opening Xcode. Same commands for people, agents and CI. O
 | Command | What it does |
 |---|---|
 | `scripts/bootstrap.sh` | Checks Xcode, installs swiftlint/swiftgen/xcbeautify, creates the `WishOn-iPhone` simulator, resolves packages |
-| `scripts/check.sh` | **Definition of Done**: lint changed files + `test-changed.sh` |
+| `scripts/check.sh` | **Definition of Done**: `check-project.sh` + lint changed files + `test-changed.sh` |
+| `scripts/check-project.sh` | Project checks a CLI build misses (every package under `WishOn/Modules` excluded from the app target) |
 | `scripts/test-changed.sh [--base origin/main] [--dry-run]` | Tests changed modules and their dependents; builds WishOn/PreviewHost if affected |
 | `scripts/test.sh all \| <Module>... \| --only <Target/Suite/test>` | SPM module unit tests (shared `PackageTests` scheme) |
 | `scripts/ui-test.sh [TestClass[/test]]` | PreviewHost UI tests |
