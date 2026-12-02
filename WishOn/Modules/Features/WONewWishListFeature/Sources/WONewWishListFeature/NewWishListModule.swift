@@ -42,4 +42,14 @@ public struct NewWishListModule: BaseSwiftUIModule {
     public func view() -> some View {
         NewWishlistView(viewModel: makeViewModel())
     }
+
+    /// Screen for creating a list of the given kind.
+    public func newListView(kind: WishListKind) -> some View {
+        NewWishlistView(viewModel: makeViewModel(kind: kind))
+    }
+
+    /// Screen for an existing list, read-only when the current user can't edit it.
+    public func listView(_ wishList: WishList) -> some View {
+        NewWishlistView(viewModel: makeViewModel(existing: wishList, isEditable: NewWishListViewModel.canEdit(wishList)))
+    }
 }
