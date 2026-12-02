@@ -39,16 +39,19 @@ public struct WishListCardView: View {
 
     public var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            coverImage
-                .frame(maxWidth: .infinity)
+            // The clear frame sets the cover's size; the image only fills it.
+            // Applying aspectRatio to the image itself lets a tall or wide
+            // photo resize the card.
+            Color.clear
                 .aspectRatio(AppDimensions.wishListHomeGridCoverAspectRatio, contentMode: .fit)
+                .overlay { coverImage }
                 .clipped()
 
             VStack(alignment: .leading, spacing: AppPaddings.padding5) {
                 Text(viewState.name)
                     .font(.subheadline.weight(.semibold))
                     .foregroundColor(HomeGridPalette.title)
-                    .lineLimit(2)
+                    .lineLimit(2, reservesSpace: true)
                     .multilineTextAlignment(.leading)
 
                 Text(viewState.subtitle)
