@@ -18,7 +18,6 @@
 		EA5A60042E186BA6007E162E /* WOWishListsRootFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5A60032E186BA6007E162E /* WOWishListsRootFeature */; };
 		EA5A60062E186BC9007E162E /* WOLoginFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5A60052E186BC9007E162E /* WOLoginFeature */; };
 		EA5A600B2E18EC7A007E162E /* WONewWishListFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5A600A2E18EC7A007E162E /* WONewWishListFeature */; };
-		EA5A60C92E1903B7007E162E /* WOAddNewItemFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5A60C82E1903B7007E162E /* WOAddNewItemFeature */; };
 		EA5F29582E3A21DC00A5B881 /* WOWishListsRootFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5F29572E3A21DC00A5B881 /* WOWishListsRootFeature */; };
 		EA5F295A2E3A288C00A5B881 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = EA5F29592E3A288C00A5B881 /* FirebaseCore */; };
 		EA5F295C2E3A289500A5B881 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = EA5F295B2E3A289500A5B881 /* FirebaseFirestore */; };
@@ -26,7 +25,6 @@
 		EA5F299D2E3A2E0400A5B881 /* WOResources in Frameworks */ = {isa = PBXBuildFile; productRef = EA5F299C2E3A2E0400A5B881 /* WOResources */; };
 		EA5F299F2E3A3AA300A5B881 /* Swinject in Frameworks */ = {isa = PBXBuildFile; productRef = EA5F299E2E3A3AA300A5B881 /* Swinject */; };
 		EA5F29A92E3A590A00A5B881 /* WONewWishListFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5F29A82E3A590A00A5B881 /* WONewWishListFeature */; };
-		EA5F29AB2E3A590F00A5B881 /* WOAddNewItemFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5F29AA2E3A590F00A5B881 /* WOAddNewItemFeature */; };
 		EA5F29AD2E3A591900A5B881 /* WOToGiveFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5F29AC2E3A591900A5B881 /* WOToGiveFeature */; };
 		EA5F29B92E3B65A000A5B881 /* FirebaseAuth in Frameworks */ = {isa = PBXBuildFile; productRef = EAF55A702D53C316009E4AEC /* FirebaseAuth */; };
 		EA5F29BA2E3B65A000A5B881 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = EAF55A722D53C316009E4AEC /* FirebaseFirestore */; };
@@ -85,7 +83,6 @@
 				Modules/Core/WOCore,
 				Modules/Core/WODesign,
 				Modules/Core/WOResources,
-				Modules/Features/WOAddNewItemFeature,
 				Modules/Features/WOLoginFeature,
 				Modules/Features/WONewWishListFeature,
 				Modules/Features/WOToGiveFeature,
@@ -139,7 +136,6 @@
 				EA080C502E2A924700B83720 /* WOCore in Frameworks */,
 				EA5F29582E3A21DC00A5B881 /* WOWishListsRootFeature in Frameworks */,
 				EA080C522E2A924D00B83720 /* WOResources in Frameworks */,
-				EA5F29AB2E3A590F00A5B881 /* WOAddNewItemFeature in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -173,7 +169,6 @@
 				EA5A5E4B2E17EA0D007E162E /* DependencyInjection in Frameworks */,
 				EA59CB742E06ABC800F78E22 /* WODesign in Frameworks */,
 				EA59CB702E06A48800F78E22 /* WOResources in Frameworks */,
-				EA5A60C92E1903B7007E162E /* WOAddNewItemFeature in Frameworks */,
 				EA5A60042E186BA6007E162E /* WOWishListsRootFeature in Frameworks */,
 				EA5A60062E186BC9007E162E /* WOLoginFeature in Frameworks */,
 				EA5A600B2E18EC7A007E162E /* WONewWishListFeature in Frameworks */,
@@ -257,7 +252,6 @@
 				EA080C592E2A940100B83720 /* WOLoginFeature */,
 				EA5F29572E3A21DC00A5B881 /* WOWishListsRootFeature */,
 				EA5F29A82E3A590A00A5B881 /* WONewWishListFeature */,
-				EA5F29AA2E3A590F00A5B881 /* WOAddNewItemFeature */,
 				EA5F29AC2E3A591900A5B881 /* WOToGiveFeature */,
 			);
 			productName = PreviewHost;
@@ -340,7 +334,6 @@
 				EA5A60032E186BA6007E162E /* WOWishListsRootFeature */,
 				EA5A60052E186BC9007E162E /* WOLoginFeature */,
 				EA5A600A2E18EC7A007E162E /* WONewWishListFeature */,
-				EA5A60C82E1903B7007E162E /* WOAddNewItemFeature */,
 			);
 			productName = WishOn;
 			productReference = EAD48AF12CF59C5100C0A29D /* WishOn.app */;
@@ -1099,10 +1092,6 @@
 			isa = XCSwiftPackageProductDependency;
 			productName = WONewWishListFeature;
 		};
-		EA5A60C82E1903B7007E162E /* WOAddNewItemFeature */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = WOAddNewItemFeature;
-		};
 		EA5F29572E3A21DC00A5B881 /* WOWishListsRootFeature */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = WOWishListsRootFeature;
@@ -1133,10 +1122,6 @@
 		EA5F29A82E3A590A00A5B881 /* WONewWishListFeature */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = WONewWishListFeature;
-		};
-		EA5F29AA2E3A590F00A5B881 /* WOAddNewItemFeature */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = WOAddNewItemFeature;
 		};
 		EA5F29AC2E3A591900A5B881 /* WOToGiveFeature */ = {
 			isa = XCSwiftPackageProductDependency;

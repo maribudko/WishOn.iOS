@@ -14,15 +14,6 @@
          <TestableReference skipped = "NO" parallelizable = "NO">
             <BuildableReference
                BuildableIdentifier = "primary"
-               BlueprintIdentifier = "WOAddNewItemFeatureTests"
-               BuildableName = "WOAddNewItemFeatureTests"
-               BlueprintName = "WOAddNewItemFeatureTests"
-               ReferencedContainer = "container:WishOn/Modules/Features/WOAddNewItemFeature">
-            </BuildableReference>
-         </TestableReference>
-         <TestableReference skipped = "NO" parallelizable = "NO">
-            <BuildableReference
-               BuildableIdentifier = "primary"
                BlueprintIdentifier = "WOCoreTests"
                BuildableName = "WOCoreTests"
                BlueprintName = "WOCoreTests"

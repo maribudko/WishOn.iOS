@@ -13,7 +13,6 @@ import DependencyInjection
 import WOWishListsRootFeature
 import WOLoginFeature
 import WONewWishListFeature
-import WOAddNewItemFeature
 import WOCore
 
 // schema 
@@ -61,7 +60,6 @@ struct WishOnApp: App {
         AppAssembler.shared.addAssemblies(assemblies:         [
             LoginAssembly(),
             WishListsAssembly(),
-            AddNewItemAssembly(),
             NewWishListAssembly(),
             IconAssembly(),
         ])
