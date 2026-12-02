@@ -90,7 +90,6 @@
 				Modules/Features/WONewWishListFeature,
 				Modules/Features/WOToGiveFeature,
 				Modules/Features/WOWishListsRootFeature,
-				Modules/WONetwork,
 			);
 			target = EAD48AF02CF59C5000C0A29D /* WishOn */;
 		};

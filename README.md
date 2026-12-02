@@ -29,13 +29,12 @@ WishOn (app) / PreviewHost
 │   ├── WOCore                — models, Auth, WishListRepository
 │   ├── WODesign              — design tokens and reusable views
 │   └── WOResources           — L10n, Assets (SwiftGen)
-├── Modules/Features
-│   ├── WOLoginFeature
-│   ├── WOWishListsRootFeature
-│   ├── WONewWishListFeature
-│   ├── WOAddNewItemFeature
-│   └── WOToGiveFeature
-└── Modules/WONetwork         — stub (unused)
+└── Modules/Features
+    ├── WOLoginFeature
+    ├── WOWishListsRootFeature
+    ├── WONewWishListFeature
+    ├── WOAddNewItemFeature
+    └── WOToGiveFeature
 ```
 
 App entry: `WishOn/Sources/App/WishOnApp.swift`.  
