@@ -27,6 +27,10 @@ let package = Package(
                 .product(name: "WOResources", package: "WOResources"),
                 .product(name: "WOCore", package: "WOCore")
             ]
+        ),
+        .testTarget(
+            name: "WODesignTests",
+            dependencies: ["WODesign"]
         )
     ]
 )
