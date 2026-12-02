@@ -59,7 +59,7 @@ struct WishOnApp: App {
     func registerAssemblies() {
         AppAssembler.shared.addAssemblies(assemblies:         [
             LoginAssembly(),
-            WishListsAssembly(),
+            WishListsAssembly(routes: .app),
             NewWishListAssembly(),
             IconAssembly(),
         ])

@@ -4,7 +4,6 @@ import WODesign
 import WOCore
 import WONewWishListFeature
 import DependencyInjection
-import WOToGiveFeature
 import Swinject
 
 public struct WishListsState {
@@ -33,6 +32,7 @@ private enum HomeTab: Hashable {
 public struct WishListRootView: View {
     private var isAuthorized = false
     @ObservedObject private var viewModel: WishListViewModel
+    private let routes: WishListsRoutes
     @State private var selectedTab: HomeTab = .wishlists
     @State private var isCreatingWishList = false
     @State private var newWishListViewModel: NewWishListViewModel?
@@ -44,9 +44,10 @@ public struct WishListRootView: View {
         GridItem(.flexible(), spacing: AppDimensions.wishListHomeGridSpacing)
     ]
     
-    public init(isAuthorized: Bool = false, viewModel: WishListViewModel) {
+    public init(isAuthorized: Bool = false, viewModel: WishListViewModel, routes: WishListsRoutes) {
         self.isAuthorized = isAuthorized
         self.viewModel = viewModel
+        self.routes = routes
     }
     
     public var body: some View {
@@ -198,7 +199,7 @@ public struct WishListRootView: View {
         ScrollView {
             LazyVGrid(columns: columns, spacing: AppDimensions.wishListHomeGridSpacing) {
                 ForEach(0..<5, id: \.self) { _ in
-                    NavigationLink(destination: ToGiveCardDetails()) {
+                    NavigationLink(destination: routes.toGiveCardDetails()) {
                         WishListCardView(
                             viewState: WishListCardViewState(
                                 imageName: SFSymbols.giftOutline.name,
@@ -341,7 +342,7 @@ public struct WishListRootView: View {
     let useCase = WishListsInteractor(repository: repository)
     let viewModel = WishListViewModel(stateMachine: stateMachine, stateFactory: stateFactory, useCase: useCase)
 
-    return WishListRootView(viewModel: viewModel)
+    return WishListRootView(viewModel: viewModel, routes: .preview)
 }
 
 #Preview("Empty") {
@@ -355,5 +356,5 @@ public struct WishListRootView: View {
     let useCase = WishListsInteractor(repository: repository)
     let viewModel = WishListViewModel(stateMachine: stateMachine, stateFactory: stateFactory, useCase: useCase)
 
-    return WishListRootView(viewModel: viewModel)
+    return WishListRootView(viewModel: viewModel, routes: .preview)
 }

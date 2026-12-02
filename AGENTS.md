@@ -27,8 +27,8 @@ WishOn/Modules/
 ```
 
 - Dependencies go Features → Core, never Core → Features.
-- **No Feature → Feature dependencies**, in `Package.swift` or as `import`. A feature that opens another one depends on a protocol in `WOCore/FeatureInterfaces/`, resolves it through DI and gets results back through closures. Only `WishOnApp` and `PreviewHostApp` import concrete features.
-  - Existing exceptions, being removed one PR at a time: WishListsRoot → NewWishList, WishListsRoot → ToGive, Login → WishListsRoot (issue #23). Don't add to this list.
+- **No Feature → Feature dependencies**, in `Package.swift` or as `import`. A feature that opens screens of other features declares what it needs as a `XRoutes` struct of closures (see `WishListsRoutes`) and takes it in its Assembly's init. The app fills it in (`WishOn/Sources/App/AppRoutes.swift`, mirrored in `PreviewHost/AppRoutes.swift`). Results come back through closures too (e.g. `WishListSaveHandler`). Only the app and PreviewHost import concrete features.
+  - Existing exceptions, being removed one PR at a time: WishListsRoot → NewWishList, Login → WishListsRoot (issue #23). Don't add to this list.
 - Before splitting code into a new package, check that it is used on its own. Two "features" that are only ever shown together are one feature (that's why the add-a-wish dialog lives in `WONewWishListFeature`).
 - App entry is `WishOn/Sources/App/WishOnApp.swift`: it registers assemblies and switches between Login and WishLists. Keep app-target code minimal; logic belongs in modules.
 - `PreviewHost/` is a separate app that renders each screen with fakes for UI tests. It never talks to Firebase.

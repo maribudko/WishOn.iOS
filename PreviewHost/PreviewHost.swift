@@ -53,7 +53,7 @@ struct PreviewHost: View {
             : FakeWishListRepository()
         let useCase = WishListsInteractor(repository: repository)
         let viewModel = WishListViewModel(stateMachine: stateMachine, stateFactory: stateFactory, useCase: useCase)
-        return WishListRootView(viewModel: viewModel)
+        return WishListRootView(viewModel: viewModel, routes: .app)
     }
     
     private func getNewWishListView() -> some View {
