@@ -2,9 +2,6 @@ import SwiftUI
 import WOResources
 import WODesign
 import WOCore
-import WONewWishListFeature
-import DependencyInjection
-import Swinject
 
 public struct WishListsState {
     public let addNewWishlistButton: NavigationLinkButtonViewState
@@ -34,10 +31,10 @@ public struct WishListRootView: View {
     @ObservedObject private var viewModel: WishListViewModel
     private let routes: WishListsRoutes
     @State private var selectedTab: HomeTab = .wishlists
-    @State private var isCreatingWishList = false
-    @State private var newWishListViewModel: NewWishListViewModel?
-    @State private var isShowingWishList = false
-    @State private var openedWishListViewModel: NewWishListViewModel?
+    /// The list screen pushed from here: a new list or an opened one. Kept in
+    /// state so the screen (and its view model) survives re-renders of this view.
+    @State private var openedList: AnyView?
+    @State private var isShowingList = false
 
     private let columns = [
         GridItem(.flexible(), spacing: AppDimensions.wishListHomeGridSpacing),
@@ -51,7 +48,7 @@ public struct WishListRootView: View {
     }
     
     public var body: some View {
-        NavigationView {
+        NavigationStack {
             ZStack(alignment: .bottomTrailing) {
                 VStack(spacing: 0) {
                     header
@@ -88,6 +85,9 @@ public struct WishListRootView: View {
             .preferredColorScheme(.light)
             .onAppear {
                 viewModel.loadWishLists()
+            }
+            .navigationDestination(isPresented: $isShowingList) {
+                openedList
             }
             .environmentObject(viewModel)
         }
@@ -243,26 +243,6 @@ public struct WishListRootView: View {
 
     private var addWishlistFAB: some View {
         ZStack {
-            NavigationLink(isActive: $isCreatingWishList) {
-                if let newWishListViewModel {
-                    NewWishlistView(viewModel: newWishListViewModel)
-                }
-            } label: {
-                EmptyView()
-            }
-            .frame(width: 0, height: 0)
-            .opacity(0)
-
-            NavigationLink(isActive: $isShowingWishList) {
-                if let openedWishListViewModel {
-                    NewWishlistView(viewModel: openedWishListViewModel)
-                }
-            } label: {
-                EmptyView()
-            }
-            .frame(width: 0, height: 0)
-            .opacity(0)
-
             Menu {
                 Button(L10n.listTypeWishlist) {
                     openNewWishList(kind: .wishlist)
@@ -292,33 +272,17 @@ public struct WishListRootView: View {
     }
 
     private func openWishList(_ wishList: WishList) {
-        #if DEBUG
-        if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" {
-            return
-        }
-        #endif
-        openedWishListViewModel = AppAssembler.shared
-            .resolver
-            .resolve(NewWishListModule.self, argument: saveHandler())
-            .makeViewModel(existing: wishList, isEditable: NewWishListViewModel.canEdit(wishList))
-        isShowingWishList = true
+        openedList = routes.wishList(wishList, saveWishList)
+        isShowingList = true
     }
 
     private func openNewWishList(kind: WishListKind) {
-        #if DEBUG
-        if ProcessInfo.processInfo.environment["XCODE_RUNNING_FOR_PREVIEWS"] == "1" {
-            return
-        }
-        #endif
-        newWishListViewModel = AppAssembler.shared
-            .resolver
-            .resolve(NewWishListModule.self, argument: saveHandler())
-            .makeViewModel(kind: kind)
-        isCreatingWishList = true
+        openedList = routes.newWishList(kind, saveWishList)
+        isShowingList = true
     }
-    
-    private func saveHandler() -> WishListSaveHandler {
-        return { [viewModel] wishList, completion in
+
+    private var saveWishList: WishListsRoutes.SaveWishList {
+        { [viewModel] wishList, completion in
             viewModel.addNewWishList(wishList: wishList, completion: completion)
         }
     }
