@@ -21,8 +21,6 @@ let package = Package(
         .package(path: "../../Core/WODesign"),
         .package(path: "../../Core/WOCore"),
         .package(path: "../../Core/WOResources"),
-        .package(path: "../../Core/DependencyInjection"),
-        .package(path: "../WOWishListsRootFeature"),
     ],
     targets: [
         // Targets are the basic building blocks of a package, defining a module or a test suite.
@@ -34,8 +32,6 @@ let package = Package(
                 .product(name: "WODesign", package: "WODesign"),
                 .product(name: "WOCore", package: "WOCore"),
                 .product(name: "WOResources", package: "WOResources"),
-                .product(name: "WOWishListsRootFeature", package: "WOWishListsRootFeature"),
-                .product(name: "DependencyInjection", package: "DependencyInjection"),
                 .product(name: "FirebaseAuth", package: "firebase-ios-sdk"),
                 .product(name: "GoogleSignIn", package: "GoogleSignIn-iOS"),
                 .product(name: "GoogleSignInSwift", package: "GoogleSignIn-iOS"),

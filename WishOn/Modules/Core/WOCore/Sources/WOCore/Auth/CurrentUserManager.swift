@@ -25,14 +25,21 @@ public final class CurrentUserManager: ObservableObject {
     private var handle: AuthStateDidChangeListenerHandle?
     
     private init() {
+        // Start from the cached user, so a signed-in user doesn't see Login
+        // for a moment while the listener's first callback is on its way.
+        apply(Auth.auth().currentUser)
         handle = Auth.auth().addStateDidChangeListener { [weak self] _, user in
-            self?.currentUser = user
-            self?.isLoggedIn = user != nil
-            self?.userName = user?.displayName
-            self?.userEmail = user?.email
+            self?.apply(user)
         }
     }
-    
+
+    private func apply(_ user: User?) {
+        currentUser = user
+        isLoggedIn = user != nil
+        userName = user?.displayName
+        userEmail = user?.email
+    }
+
     deinit {
         if let handle = handle {
             Auth.auth().removeStateDidChangeListener(handle)

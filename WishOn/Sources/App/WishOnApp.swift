@@ -38,6 +38,8 @@ struct WishOnApp: App {
         // CR: менеджер який буде повертати актуальне значення в якому ми режимі
     }
     
+    /// The only place that decides between Login and the wishlists: it follows
+    /// the Firebase auth state, so signing in or out switches the screen.
     var body: some Scene {
         WindowGroup {
             if session.isLoggedIn {
@@ -48,9 +50,9 @@ struct WishOnApp: App {
             } else {
                 AppAssembler.shared
                     .resolver
-                    .resolve(LoginModule.self, argument: {
-                        //isLoggedIn = true
-                    })
+                    // Nothing to do on success: CurrentUserManager sees the new
+                    // Firebase user and isLoggedIn switches the screen.
+                    .resolve(LoginModule.self, argument: {})
                     .view()
             }
         }
