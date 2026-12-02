@@ -12,11 +12,13 @@ public struct WishListsModule: BaseSwiftUIModule {
     public let stateMachine: WishListsStateMachine
     public let stateFactory: WishListsStateFactory
     public let useCase: WishListUseCase
+    public let routes: WishListsRoutes
     
-    public init(stateMachine: WishListsStateMachine, stateFactory: WishListsStateFactory, useCase: WishListUseCase) {
+    public init(stateMachine: WishListsStateMachine, stateFactory: WishListsStateFactory, useCase: WishListUseCase, routes: WishListsRoutes) {
         self.stateMachine = stateMachine
         self.stateFactory = stateFactory
         self.useCase = useCase
+        self.routes = routes
     }
     
     public func view() -> some View {
@@ -25,6 +27,6 @@ public struct WishListsModule: BaseSwiftUIModule {
             stateFactory: stateFactory,
             useCase: useCase
         )
-        return WishListRootView(viewModel: viewModel)   
+        return WishListRootView(viewModel: viewModel, routes: routes)
     }
 }

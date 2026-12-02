@@ -19,7 +19,7 @@ struct PreviewHostApp: App {
     init() {
         AppAssembler.shared.addAssemblies(assemblies: [
             LoginAssembly(),
-            WishListsAssembly(),
+            WishListsAssembly(routes: .app),
             NewWishListAssembly(),
             IconAssembly(),
         ])

@@ -11,7 +11,13 @@ import WODesign
 import WOCore
 
 public final class WishListsAssembly: Assembly {
-    public init() {}
+    private let routes: WishListsRoutes
+
+    /// - Parameter routes: screens of other features this one opens, filled in by the app.
+    public init(routes: WishListsRoutes) {
+        self.routes = routes
+    }
+
     public func assemble(container: Container) {
         container.register(WishListRepositoryProtocol.self) { _ in WishListRepository() }
             .inObjectScope(.container)
@@ -51,7 +57,8 @@ public final class WishListsAssembly: Assembly {
             return WishListsModule(
                 stateMachine: stateMachine,
                 stateFactory: stateFactory,
-                useCase: useCase
+                useCase: useCase,
+                routes: self.routes
             )
         }
         

@@ -18,6 +18,7 @@
 		EA5A60042E186BA6007E162E /* WOWishListsRootFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5A60032E186BA6007E162E /* WOWishListsRootFeature */; };
 		EA5A60062E186BC9007E162E /* WOLoginFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5A60052E186BC9007E162E /* WOLoginFeature */; };
 		EA5A600B2E18EC7A007E162E /* WONewWishListFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5A600A2E18EC7A007E162E /* WONewWishListFeature */; };
+		EA5A600C2E18EC7A007E162E /* WOToGiveFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5A600D2E18EC7A007E162E /* WOToGiveFeature */; };
 		EA5F29582E3A21DC00A5B881 /* WOWishListsRootFeature in Frameworks */ = {isa = PBXBuildFile; productRef = EA5F29572E3A21DC00A5B881 /* WOWishListsRootFeature */; };
 		EA5F295A2E3A288C00A5B881 /* FirebaseCore in Frameworks */ = {isa = PBXBuildFile; productRef = EA5F29592E3A288C00A5B881 /* FirebaseCore */; };
 		EA5F295C2E3A289500A5B881 /* FirebaseFirestore in Frameworks */ = {isa = PBXBuildFile; productRef = EA5F295B2E3A289500A5B881 /* FirebaseFirestore */; };
@@ -172,6 +173,7 @@
 				EA5A60042E186BA6007E162E /* WOWishListsRootFeature in Frameworks */,
 				EA5A60062E186BC9007E162E /* WOLoginFeature in Frameworks */,
 				EA5A600B2E18EC7A007E162E /* WONewWishListFeature in Frameworks */,
+				EA5A600C2E18EC7A007E162E /* WOToGiveFeature in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -334,6 +336,7 @@
 				EA5A60032E186BA6007E162E /* WOWishListsRootFeature */,
 				EA5A60052E186BC9007E162E /* WOLoginFeature */,
 				EA5A600A2E18EC7A007E162E /* WONewWishListFeature */,
+				EA5A600D2E18EC7A007E162E /* WOToGiveFeature */,
 			);
 			productName = WishOn;
 			productReference = EAD48AF12CF59C5100C0A29D /* WishOn.app */;
@@ -1091,6 +1094,10 @@
 		EA5A600A2E18EC7A007E162E /* WONewWishListFeature */ = {
 			isa = XCSwiftPackageProductDependency;
 			productName = WONewWishListFeature;
+		};
+		EA5A600D2E18EC7A007E162E /* WOToGiveFeature */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = WOToGiveFeature;
 		};
 		EA5F29572E3A21DC00A5B881 /* WOWishListsRootFeature */ = {
 			isa = XCSwiftPackageProductDependency;
