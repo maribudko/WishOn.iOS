@@ -9,6 +9,7 @@ Run from the repo root. First time on a machine: `scripts/bootstrap.sh`.
 - `scripts/check.sh` is the Definition of Done for any change. It checks the project file (`scripts/check-project.sh`) and the module rules below (`scripts/check-architecture.sh`), lints changed files, tests the changed modules and every module that depends on them, and builds WishOn and PreviewHost when they're affected.
 - `check.sh` only sees uncommitted changes. To verify a whole branch after committing, run `scripts/lint.sh --base main` and `scripts/test-changed.sh --base main`.
 - `scripts/ui-test.sh [Class[/test]]`: also run this when you change a screen, an accessibility identifier, or PreviewHost.
+- `scripts/screenshot.sh [screen…] [--dark] [--large]`: when you change layout, take screenshots and look at them before reporting done (screens: root, root-empty, new-wishlist, add-item, login, to-give). They land in `.harness/screenshots/`. The root and New Wishlist screens use realistic fakes (`ShowcaseFakeWishListRepository`: photo covers of different shapes, long names); tests pass while layout bugs show only on a screenshot.
 - Narrower loops: `scripts/test.sh <Module>…`, `scripts/build.sh <Module|WishOn|PreviewHost>`, `scripts/lint.sh`.
 - Full logs and `.xcresult` bundles land in `.harness/results/`. Read them only when the summary isn't enough.
 - Never report a change as done with red output. If something was already failing before your change, say so.
