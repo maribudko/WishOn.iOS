@@ -49,15 +49,12 @@ final class AddNewitemViewTests: XCTestCase {
         let link = app.textFields[AccessibilityIdentifiers.addNewItemLink]
         let createButton = app.buttons[AccessibilityIdentifiers.addNewItemCreateButton]
         
-        name.tap()
-        name.typeText("New iPhone")
+        name.tapAndType("New iPhone", in: app)
         
-        link.tap()
-        link.typeText("https://apple.com")
+        link.tapAndType("https://apple.com", in: app)
         
         let price = app.textFields[AccessibilityIdentifiers.addNewItemPrice]
-        price.tap()
-        price.typeText("1200")
+        price.tapAndType("1200", in: app)
         
         XCTAssertTrue(createButton.isEnabled)
     }
@@ -67,11 +64,9 @@ final class AddNewitemViewTests: XCTestCase {
         let link = app.textFields[AccessibilityIdentifiers.addNewItemLink]
         let createButton = app.buttons[AccessibilityIdentifiers.addNewItemCreateButton]
         
-        name.tap()
-        name.typeText("Some Name")
+        name.tapAndType("Some Name", in: app)
         
-        link.tap()
-        link.typeText("Invalid link")
+        link.tapAndType("Invalid link", in: app)
         
         XCTAssertFalse(createButton.isEnabled)
         

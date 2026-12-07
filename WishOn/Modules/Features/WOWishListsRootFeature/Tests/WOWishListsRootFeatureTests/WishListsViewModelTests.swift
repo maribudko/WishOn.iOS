@@ -12,14 +12,14 @@ import WOCore
 import WOResources
 @testable import WOWishListsRootFeature
 
-@Test func viewModelFetchWishLists() async throws {
+// FakeWishListRepository answers with Just, so the view model updates synchronously:
+// no waiting needed. If loading becomes asynchronous, these tests should fail and say so.
+@Test func viewModelFetchWishLists() {
     let viewModel = makeViewModel()
     
     #expect(viewModel.viewState.wishLists.isEmpty)
     
     viewModel.onAppear()
-    
-    try await Task.sleep(nanoseconds: 100_000_000)
     
     let wishLists = viewModel.viewState.wishLists
     #expect(wishLists.count == 4)
@@ -28,10 +28,9 @@ import WOResources
     #expect(wishLists.map(\.name).contains("Housewarming"))
 }
 
-@Test func viewModelAddWishList() async throws {
+@Test func viewModelAddWishList() {
     let viewModel = makeViewModel()
     viewModel.onAppear()
-    try await Task.sleep(nanoseconds: 100_000_000)
     
     let newList = WishList(
         id: UUID(),
@@ -44,21 +43,18 @@ import WOResources
     )
     
     viewModel.addNewWishList(wishList: newList)
-    try await Task.sleep(nanoseconds: 100_000_000)
     let titles = viewModel.viewState.wishLists.map(\.self.name)
     #expect(titles.contains("Party"))
 }
 
-@Test func viewModelRemoveWishList() async throws{
+@Test func viewModelRemoveWishList() {
     let viewModel = makeViewModel()
     viewModel.onAppear()
-    try await Task.sleep(nanoseconds: 100_000_000)
     
     let idToRemove = viewModel.viewState.wishLists.first?.id
     #expect(idToRemove != nil)
     
     viewModel.removeWishList(id: idToRemove!.uuidString)
-    try await Task.sleep(nanoseconds: 100_000_000)
     
     let titles = viewModel.viewState.wishLists.map(\.self.name)
     #expect(!titles.contains("Birthday"))

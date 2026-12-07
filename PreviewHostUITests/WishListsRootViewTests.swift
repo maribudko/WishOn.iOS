@@ -92,8 +92,10 @@ final class WishListsRootViewTests: XCTestCase {
         // Saving requires a name.
         let nameField = app.textFields[AccessibilityIdentifiers.newWishListName]
         XCTAssertTrue(nameField.waitForExistence(timeout: 2))
-        nameField.tap()
-        nameField.typeText("Party\n") // Return closes the keyboard
+        // No "\n": Return pressed milliseconds after the last key closed the keyboard before
+        // that key reached the field ("Part"). Save is reachable with the keyboard up.
+        nameField.tapAndType("Party", in: app)
+        XCTAssertEqual(nameField.value as? String, "Party", "The whole name should have been typed.")
         
         let saveButton = app.buttons[AccessibilityIdentifiers.newWishListSaveButton]
         XCTAssertTrue(saveButton.waitForExistence(timeout: 2))
