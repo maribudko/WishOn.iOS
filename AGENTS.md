@@ -34,6 +34,14 @@ WishOn/Modules/
 - App entry is `WishOn/Sources/App/WishOnApp.swift`: it registers assemblies and switches between Login and WishLists. Keep app-target code minimal; logic belongs in modules.
 - `PreviewHost/` is a separate app that renders each screen with fakes for UI tests. It never talks to Firebase.
 
+## Step-by-step procedures
+
+Before one of these tasks, read the matching file. They are plain Markdown, written as Claude Code skills, and any agent can follow them.
+
+- `.claude/skills/new-feature/SKILL.md`: add a feature package (Xcode project entries, DI, routes, schemes).
+- `.claude/skills/preview-screen/SKILL.md`: show a screen in PreviewHost with a UI test and a screenshot.
+- `.claude/skills/add-string/SKILL.md`: add text, an image or an SF Symbol through WOResources / SwiftGen.
+
 ## Feature pattern
 
 Every feature uses the same layers. Copy them from an existing feature (`WONewWishListFeature` is the most complete):
