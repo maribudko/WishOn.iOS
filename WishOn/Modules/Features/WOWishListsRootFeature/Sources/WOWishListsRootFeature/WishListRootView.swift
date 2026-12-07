@@ -36,10 +36,14 @@ public struct WishListRootView: View {
     @State private var openedList: AnyView?
     @State private var isShowingList = false
 
-    private let columns = [
-        GridItem(.flexible(), spacing: AppDimensions.wishListHomeGridSpacing),
-        GridItem(.flexible(), spacing: AppDimensions.wishListHomeGridSpacing)
-    ]
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
+
+    private var columns: [GridItem] {
+        let count = dynamicTypeSize.isAccessibilitySize
+            ? AppDimensions.wishListHomeGridColumnsAccessibility
+            : AppDimensions.wishListHomeGridColumns
+        return Array(repeating: GridItem(.flexible(), spacing: AppDimensions.wishListHomeGridSpacing), count: count)
+    }
     
     public init(isAuthorized: Bool = false, viewModel: WishListViewModel, routes: WishListsRoutes) {
         self.isAuthorized = isAuthorized
