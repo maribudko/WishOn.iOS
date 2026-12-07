@@ -6,7 +6,7 @@ Instructions for coding agents (Claude Code, Cursor, Codex, Copilot…) working 
 
 Run from the repo root. First time on a machine: `scripts/bootstrap.sh`.
 
-- `scripts/check.sh` is the Definition of Done for any change. It checks the project file (`scripts/check-project.sh`), lints changed files, tests the changed modules and every module that depends on them, and builds WishOn and PreviewHost when they're affected.
+- `scripts/check.sh` is the Definition of Done for any change. It checks the project file (`scripts/check-project.sh`) and the module rules below (`scripts/check-architecture.sh`), lints changed files, tests the changed modules and every module that depends on them, and builds WishOn and PreviewHost when they're affected.
 - `check.sh` only sees uncommitted changes. To verify a whole branch after committing, run `scripts/lint.sh --base main` and `scripts/test-changed.sh --base main`.
 - `scripts/ui-test.sh [Class[/test]]`: also run this when you change a screen, an accessibility identifier, or PreviewHost.
 - Narrower loops: `scripts/test.sh <Module>…`, `scripts/build.sh <Module|WishOn|PreviewHost>`, `scripts/lint.sh`.
@@ -27,7 +27,7 @@ WishOn/Modules/
 ```
 
 - Dependencies go Features → Core, never Core → Features.
-- **No Feature → Feature dependencies**, in `Package.swift` or as `import`. A feature that opens screens of other features declares what it needs as a `XRoutes` struct of closures (see `WishListsRoutes`) and takes it in its Assembly's init. The app fills it in (`WishOn/Sources/App/AppRoutes.swift`, mirrored in `PreviewHost/AppRoutes.swift`). Results come back through closures too (e.g. `WishListSaveHandler`). Only the app and PreviewHost import concrete features.
+- **No Feature → Feature dependencies**, in `Package.swift` or as `import`. A feature that opens screens of other features declares what it needs as a `XRoutes` struct of closures (see `WishListsRoutes`) and takes it in its Assembly's init. The app fills it in (`WishOn/Sources/App/AppRoutes.swift`, mirrored in `PreviewHost/AppRoutes.swift`). Results come back through closures too (e.g. `WishListSaveHandler`). Only the app and PreviewHost import concrete features. `scripts/check-architecture.sh` fails on a Feature → Feature or Core → Feature dependency.
   - Switching between Login and the wishlists is the app's job (`WishOnApp`, driven by `CurrentUserManager.isLoggedIn`). Features don't present the app's root screens.
 - Before splitting code into a new package, check that it is used on its own. Two "features" that are only ever shown together are one feature (that's why the add-a-wish dialog lives in `WONewWishListFeature`).
 - App entry is `WishOn/Sources/App/WishOnApp.swift`: it registers assemblies and switches between Login and WishLists. Keep app-target code minimal; logic belongs in modules.
