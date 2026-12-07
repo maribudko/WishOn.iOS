@@ -116,9 +116,11 @@ enum WishDisplay {
         return URL(string: trimmed)
     }
 
-    static func price(for wish: Wish) -> String? {
+    /// Whole amounts without decimals ("€6"), others always with two ("€89.90", not "€89.9").
+    static func price(for wish: Wish, locale: Locale = .current) -> String? {
         guard let price = wish.price else { return nil }
-        let amount = price.formatted(.number.precision(.fractionLength(0...2)))
+        let decimals = price.rounded() == price ? 0 : 2
+        let amount = price.formatted(.number.precision(.fractionLength(decimals)).locale(locale))
         switch wish.currency {
         case L10n.usd:
             return "$\(amount)"

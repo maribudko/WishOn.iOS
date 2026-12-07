@@ -29,6 +29,9 @@ public struct AppDimensions {
     /// WishLists home grid: square cover + text below, flexible column width.
     public static let wishListHomeGridCoverAspectRatio: CGFloat = 1.0
     public static let wishListHomeGridSpacing: CGFloat = 12
+    /// Home grid columns; one column at accessibility text sizes, where two cards are too narrow.
+    public static let wishListHomeGridColumns = 2
+    public static let wishListHomeGridColumnsAccessibility = 1
     /// Outline gift / SF Symbol size centered in home-grid tile covers.
     public static let wishListHomeGridTileIconSize: CGFloat = 22
     public static let homeGridTabUnderlineHeight: CGFloat = 3
