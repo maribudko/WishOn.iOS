@@ -61,7 +61,7 @@ Build and test without opening Xcode. Same commands for people, agents and CI. O
 | `scripts/check-architecture.sh` | Module rules: no feature depends on another feature, Core depends on no feature (`Package.swift` and `import`) |
 | `scripts/test-changed.sh [--base origin/main] [--dry-run]` | Tests changed modules and their dependents; builds WishOn/PreviewHost if affected |
 | `scripts/test.sh all \| <Module>... \| --only <Target/Suite/test>` | SPM module unit tests (shared `PackageTests` scheme) |
-| `scripts/ui-test.sh [TestClass[/test]]` | PreviewHost UI tests |
+| `scripts/ui-test.sh [--repeat N] [TestClass[/test]]` | PreviewHost UI tests; `--repeat N` runs them up to N times and stops at the first failure (flakiness check) |
 | `scripts/screenshot.sh [screen…] [--dark] [--large]` | Screenshots of PreviewHost screens with realistic fake data, saved to `.harness/screenshots/` |
 | `scripts/build.sh [WishOn \| PreviewHost \| <Module> \| all]` | Compile check |
 | `scripts/lint.sh [--all] [--strict] [files...]` | SwiftLint (fails on errors) |

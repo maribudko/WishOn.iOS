@@ -63,6 +63,9 @@ Every feature uses the same layers. Copy them from an existing feature (`WONewWi
   - Module unit tests use Swift Testing (`import Testing`, `@Test`, `#expect`) and live in the module's `Tests/`. Use fakes (`FakeWishListRepository`, `EmptyFakeWishListRepository`), never Firebase.
   - UI tests use XCTest in `PreviewHostUITests/`. A new screen gets a `PreviewScreen` case, a launch argument in `PreviewHost/Constants.swift`, and a test class.
   - UI tests force portrait in `setUp`. Wait for elements (`waitForExistence`, or a hittable predicate after navigation) instead of sleeping.
+  - Type with `field.tapAndType("text", in: app)` (`PreviewHostUITests/XCUIElement+Typing.swift`), never `tap()` + `typeText()`: typing while the keyboard slides in loses characters. Don't end typed text with `"\n"` to close the keyboard: the last key can be lost. Assert the field's value after typing when the test depends on it.
+  - No fixed sleeps in unit tests either: if the code under test is synchronous with fakes, assert right away; if it is really asynchronous, poll for the condition with a timeout.
+  - A new or changed UI test must pass `scripts/ui-test.sh --repeat 10 <Class/test>` before it is done. A test that failed once and passes on a rerun is flaky, not fixed: find the cause (the `.xcresult` holds a screenshot, a screen recording and the UI hierarchy at the failure).
 - **SwiftLint:** config is `.swiftlint.yml`. Never add `swiftlint:disable`: fix the code (e.g. split a long view into subviews). If a rule seems wrong, ask the user; project-wide changes go in `.swiftlint.yml`.
 
 ## Don't

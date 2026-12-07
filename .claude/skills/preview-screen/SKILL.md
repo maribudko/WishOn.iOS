@@ -30,6 +30,8 @@ Add `PreviewHostUITests/ProfileViewTests.swift`, shaped like `WishListsRootViewT
 - `setUpWithError`: `continueAfterFailure = false`, then `XCUIDevice.shared.orientation = .portrait`, then launch with `app.launchArguments.append(Constants.profileScreen)`.
 - Wait for elements with `waitForExistence(timeout:)`, or a hittable predicate after navigation. Never `sleep`.
 - Query by the type the element really is (`app.buttons[...]` for a button with an image, `app.staticTexts[...]` for a label).
+- Type with `field.tapAndType("text", in: app)`, not `tap()` + `typeText()`. Don't end the text with `"\n"`.
+- Before calling it done, run `scripts/ui-test.sh --repeat 10 ProfileViewTests`: a new test must not be flaky.
 
 ## 4. Screenshot
 

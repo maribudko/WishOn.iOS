@@ -59,11 +59,9 @@ final class NewWishListViewTests: XCTestCase {
         XCTAssertTrue(nameField.exists)
         XCTAssertTrue(descriptionField.exists)
         
-        nameField.tap()
-        nameField.typeText("Birthday List")
+        nameField.tapAndType("Birthday List", in: app)
         
-        descriptionField.tap()
-        descriptionField.typeText("Gifts for birthday")
+        descriptionField.tapAndType("Gifts for birthday", in: app)
         
         XCTAssertEqual(nameField.value as? String, "Birthday List")
         XCTAssertEqual(descriptionField.value as? String, "Gifts for birthday")
