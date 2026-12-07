@@ -8,8 +8,6 @@
 import SwiftUI
 import WOResources
 import WODesign
-import DependencyInjection
-import WOWishListsRootFeature
 import WOCore
 
 public struct LoginState {
@@ -41,12 +39,6 @@ public struct LoginView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .padding(.horizontal, AppPaddings.padding20)
         .background(Color(Asset.backgroundColor.color).gradient)
-        .fullScreenCover(isPresented: $viewModel.isShowinWishListsView) {
-            AppAssembler.shared
-                .resolver
-                .resolve(WishListsModule.self)
-                .view()
-        }
     }
 }
 

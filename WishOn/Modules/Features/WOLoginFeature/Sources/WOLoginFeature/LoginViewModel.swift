@@ -9,7 +9,6 @@ import Foundation
 
 public final class LoginViewModel: ObservableObject {
     @Published private(set) var viewState: LoginState
-    @Published var isShowinWishListsView = false
     
     private let stateMachine: LoginStateMachine
     private let stateFactory: LoginStateFactory
