@@ -67,6 +67,8 @@ Build and test without opening Xcode. Same commands for people, agents and CI. O
 | `scripts/gen.sh` | SwiftGen for `WOResources` |
 | `scripts/gen-schemes.sh` | Regenerates `PackageTests` / `PreviewHost` shared schemes (run after adding a module or test target) |
 
+Claude Code hooks (`.claude/settings.json`, scripts in `scripts/hooks/`) block edits to protected files, lint each edited Swift file, and run the project and architecture checks before the agent finishes.
+
 `HARNESS_VERBOSE=1` shows full xcbeautify output; `WISHON_SIM_NAME` overrides the simulator.
 The in-build SwiftLint phase is skipped when `HARNESS_SKIP_LINT=1` (the scripts set it and lint via `scripts/lint.sh`).
 
