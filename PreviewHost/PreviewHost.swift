@@ -48,9 +48,15 @@ struct PreviewHost: View {
             emptyListIcon: .init(icon: SFSymbolsIcon(symbol: .heart), isResizable: true)
         )
         let stateFactory = WishListsStateFactory()
-        let repository: WishListRepositoryProtocol = ProcessInfo.processInfo.arguments.contains(Constants.emptyWishLists)
-            ? EmptyFakeWishListRepository()
-            : FakeWishListRepository()
+        let arguments = ProcessInfo.processInfo.arguments
+        let repository: WishListRepositoryProtocol
+        if arguments.contains(Constants.emptyWishLists) {
+            repository = EmptyFakeWishListRepository()
+        } else if arguments.contains(Constants.showcaseData) {
+            repository = ShowcaseFakeWishListRepository()
+        } else {
+            repository = FakeWishListRepository()
+        }
         let useCase = WishListsInteractor(repository: repository)
         let viewModel = WishListViewModel(stateMachine: stateMachine, stateFactory: stateFactory, useCase: useCase)
         return WishListRootView(viewModel: viewModel, routes: .app)
@@ -62,9 +68,13 @@ struct PreviewHost: View {
             dropDownIcon: .init(icon: SFSymbolsIcon(symbol: .down)),
             saveIcon: .init(icon: SFSymbolsIcon(symbol: .arrowDown)),
             plusIcon: .init(icon: SFSymbolsIcon(symbol: .plusCircle), isResizable: true))
+        let existing = ProcessInfo.processInfo.arguments.contains(Constants.showcaseData)
+            ? ShowcaseFakeWishListRepository.wishLists().first
+            : nil
         return NewWishlistView(viewModel: NewWishListViewModel(
             stateMachine: stateMachine,
-            stateFactory: NewWishListStateFactory()))
+            stateFactory: NewWishListStateFactory(),
+            existing: existing))
     }
     
     private func getAddNewItemView() -> some View{

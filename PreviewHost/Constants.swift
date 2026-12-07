@@ -15,4 +15,7 @@ struct Constants {
     static let toGiveScreen = "TO_GIVE_SCREEN"
     /// With the root screen: start with no wishlists to show the empty state.
     static let emptyWishLists = "EMPTY_WISHLISTS"
+    /// Realistic data for screenshots (photo covers of different shapes, long names):
+    /// the root screen shows ShowcaseFakeWishListRepository, New Wishlist opens its first list.
+    static let showcaseData = "SHOWCASE_DATA"
 }

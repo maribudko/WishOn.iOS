@@ -62,6 +62,7 @@ Build and test without opening Xcode. Same commands for people, agents and CI. O
 | `scripts/test-changed.sh [--base origin/main] [--dry-run]` | Tests changed modules and their dependents; builds WishOn/PreviewHost if affected |
 | `scripts/test.sh all \| <Module>... \| --only <Target/Suite/test>` | SPM module unit tests (shared `PackageTests` scheme) |
 | `scripts/ui-test.sh [TestClass[/test]]` | PreviewHost UI tests |
+| `scripts/screenshot.sh [screen…] [--dark] [--large]` | Screenshots of PreviewHost screens with realistic fake data, saved to `.harness/screenshots/` |
 | `scripts/build.sh [WishOn \| PreviewHost \| <Module> \| all]` | Compile check |
 | `scripts/lint.sh [--all] [--strict] [files...]` | SwiftLint (fails on errors) |
 | `scripts/gen.sh` | SwiftGen for `WOResources` |
